@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSpace Academy — Devenir Informaticien</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --neon: #00f0ff; --neon2: #ff00e5; --neon3: #4ade80;
+    --bg: #050810; --card: rgba(10, 20, 35, 0.75);
+    --text: #c9e8ff; --muted: #7fb6d6;
+  }
+  body {
+    font-family: 'Segoe UI', 'Courier New', monospace;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.06) 1px, transparent 1px);
+    background-size: 45px 45px;
+    animation: gridMove 8s linear infinite; z-index: -2;
+  }
+  @keyframes gridMove { 0% { background-position: 0 0; } 100% { background-position: 45px 45px; } }
+  body::after {
+    content: ""; position: fixed; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(0,240,255,0.15), transparent 55%);
+    z-index: -1;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== ENTRY ===== */
+  #entry {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 50%, #0a1423, #050810);
+    padding: 20px;
+  }
+  .entry-box {
+    background: var(--card); border: 1px solid var(--neon);
+    border-radius: 20px; padding: 50px 40px; max-width: 480px; width: 100%;
+    text-align: center; box-shadow: 0 0 60px rgba(0,240,255,0.3);
+    animation: entryFade 0.8s ease;
+  }
+  @keyframes entryFade { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .entry-box .logo {
+    font-size: 2.2rem; font-weight: bold; letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 10px;
+  }
+  .entry-box p.sub { color: var(--muted); margin-bottom: 30px; }
+  .entry-box input {
+    width: 100%; padding: 15px; background: rgba(0,240,255,0.05);
+    border: 1px solid rgba(0,240,255,0.3); border-radius: 10px;
+    color: var(--text); font-size: 1rem; outline: none;
+    text-align: center; margin-bottom: 20px; font-family: inherit;
+  }
+  .entry-box input:focus { border-color: var(--neon); box-shadow: 0 0 20px rgba(0,240,255,0.4); }
+  .entry-box input::placeholder { color: #4a6a82; }
+  .entry-box .or {
+    margin: 20px 0; color: var(--muted); font-size: 0.85rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .entry-box .or::before, .entry-box .or::after {
+    content: ""; flex: 1; height: 1px; background: rgba(0,240,255,0.2);
+  }
+  .entry-link {
+    color: var(--neon); cursor: pointer; text-decoration: underline;
+    font-size: 0.9rem; background: none; border: none;
+    font-family: inherit; transition: .3s;
+  }
+  .entry-link:hover { text-shadow: 0 0 10px var(--neon); }
+
+  .btn {
+    padding: 14px 34px; font-size: 0.95rem; font-weight: 600;
+    letter-spacing: 1px; border-radius: 10px; cursor: pointer;
+    transition: .3s; border: 2px solid var(--neon); color: var(--neon);
+    background: transparent; position: relative; overflow: hidden;
+    display: inline-block; z-index: 1; font-family: inherit;
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--neon); transform: translateX(-101%);
+    transition: transform .35s ease; z-index: -1;
+  }
+  .btn:hover { color: var(--bg); box-shadow: 0 0 25px var(--neon); }
+  .btn:hover::before { transform: translateX(0); }
+  .btn:active { transform: scale(0.97); }
+  .btn.secondary { border-color: var(--neon2); color: var(--neon2); }
+  .btn.secondary::before { background: var(--neon2); }
+  .btn.secondary:hover { box-shadow: 0 0 25px var(--neon2); color: var(--bg); }
+  .btn.green { border-color: var(--neon3); color: var(--neon3); }
+  .btn.green::before { background: var(--neon3); }
+  .btn.green:hover { box-shadow: 0 0 25px var(--neon3); color: var(--bg); }
+  .btn.full { width: 100%; }
+  .btn.small { padding: 9px 18px; font-size: 0.82rem; }
+
+  /* ===== HEADER ===== */
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 28px; border-bottom: 1px solid rgba(0,240,255,0.25);
+    backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 50;
+    background: rgba(5,8,16,0.9);
+  }
+  .logo-nav {
+    font-size: 1.15rem; font-weight: bold; letter-spacing: 2px;
+    color: var(--neon); text-shadow: 0 0 10px var(--neon); cursor: pointer;
+  }
+  .logo-nav span { color: var(--neon2); }
+  .header-info {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .header-info strong { color: var(--neon); }
+  .menu-toggle {
+    background: transparent; border: 1px solid rgba(0,240,255,0.35);
+    color: var(--neon); padding: 8px 14px; border-radius: 8px;
+    cursor: pointer; font-size: 1.15rem; font-family: inherit;
+    transition: .3s; line-height: 1;
+  }
+  .menu-toggle:hover {
+    background: rgba(0,240,255,0.12);
+    border-color: var(--neon);
+    box-shadow: 0 0 15px rgba(0,240,255,0.4);
+  }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    display: flex; gap: 4px; padding: 10px 28px;
+    border-bottom: 1px solid rgba(0,240,255,0.15);
+    background: rgba(5,8,16,0.7); backdrop-filter: blur(8px);
+    position: sticky; top: 62px; z-index: 40;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 10px 16px; background: transparent;
+    border: 1px solid transparent; border-radius: 8px;
+    color: var(--muted); cursor: pointer; font-family: inherit;
+    font-size: 0.87rem; white-space: nowrap; transition: .3s;
+  }
+  .nav-tab:hover { color: var(--neon); background: rgba(0,240,255,0.08); }
+  .nav-tab.active {
+    color: var(--neon); background: rgba(0,240,255,0.12);
+    border-color: rgba(0,240,255,0.3);
+    box-shadow: 0 0 15px rgba(0,240,255,0.25);
+  }
+
+  /* ===== MENU PANEL ===== */
+  .menu-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px); z-index: 200;
+    opacity: 0; visibility: hidden; transition: .3s;
+  }
+  .menu-overlay.active { opacity: 1; visibility: visible; }
+
+  .menu-panel {
+    position: fixed; top: 0; right: -320px; width: 300px; height: 100vh;
+    background: linear-gradient(180deg, #0a1423, #050810);
+    border-left: 1px solid var(--neon); z-index: 201;
+    transition: right .35s ease; padding: 25px;
+    overflow-y: auto;
+    box-shadow: -10px 0 40px rgba(0,240,255,0.2);
+  }
+  .menu-panel.active { right: 0; }
+
+  .menu-header {
+    text-align: center; padding: 15px 0 22px;
+    border-bottom: 1px solid rgba(0,240,255,0.2); margin-bottom: 20px;
+  }
+  .menu-avatar {
+    font-size: 3rem; margin-bottom: 8px;
+    filter: drop-shadow(0 0 15px var(--neon));
+  }
+  .menu-name {
+    color: var(--neon); font-size: 1.15rem; font-weight: bold;
+    margin-bottom: 4px; word-break: break-word;
+  }
+  .menu-status { color: var(--muted); font-size: 0.78rem; }
+  .menu-status.connected { color: var(--neon3); }
+
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; padding: 13px 16px; margin-bottom: 6px;
+    background: transparent; border: 1px solid rgba(0,240,255,0.2);
+    border-radius: 10px; color: var(--text); cursor: pointer;
+    font-family: inherit; font-size: 0.9rem; text-align: left;
+    transition: .3s; font-weight: 500;
+  }
+  .menu-item:hover {
+    background: rgba(0,240,255,0.1); border-color: var(--neon);
+    color: var(--neon); transform: translateX(3px);
+  }
+  .menu-item .menu-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .menu-divider {
+    height: 1px; background: rgba(0,240,255,0.15);
+    margin: 12px 0;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(5px); z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; visibility: hidden; transition: .3s;
+  }
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+
+  .modal-box {
+    background: linear-gradient(145deg, #0a1423, #050810);
+    border: 1px solid var(--neon); border-radius: 16px;
+    padding: 35px 30px; width: 100%; max-width: 420px;
+    box-shadow: 0 0 60px rgba(0,240,255,0.3);
+    position: relative;
+    transform: translateY(-20px); transition: .3s;
+  }
+  .modal-overlay.active .modal-box { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none; color: var(--neon);
+    font-size: 1.5rem; cursor: pointer; font-family: inherit;
+    transition: .3s; line-height: 1;
+  }
+  .modal-close:hover { color: var(--neon2); transform: rotate(90deg); }
+
+  .modal-box h2 {
+    color: var(--neon); text-align: center;
+    font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 6px;
+    text-shadow: 0 0 10px var(--neon);
+  }
+  .modal-box .sub {
+    color: var(--muted); text-align: center;
+    font-size: 0.85rem; margin-bottom: 22px;
+  }
+  .modal-box input {
+    width: 100%; padding: 13px; margin-bottom: 12px;
+    background: rgba(0,240,255,0.05);
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 8px; color: var(--text);
+    font-size: 0.95rem; font-family: inherit; outline: none;
+    transition: .3s;
+  }
+  .modal-box input:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 15px rgba(0,240,255,0.3);
+  }
+  .modal-box input::placeholder { color: #4a6a82; }
+  .modal-switch {
+    text-align: center; margin-top: 16px;
+    color: var(--muted); font-size: 0.85rem;
+  }
+  .modal-switch a {
+    color: var(--neon); cursor: pointer; text-decoration: underline;
+  }
+  .modal-switch a:hover { text-shadow: 0 0 10px var(--neon); }
+
+  /* ===== MAIN ===== */
+  main { max-width: 1200px; margin: 0 auto; padding: 40px 25px 60px; }
+
+  .page { display: none; animation: fadeIn 0.5s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero { text-align: center; padding: 60px 20px 40px; }
+  .hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.8rem);
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2), var(--neon));
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 4s linear infinite;
+    text-shadow: 0 0 40px rgba(0,240,255,0.35);
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+  .hero p.subtitle {
+    margin-top: 22px; font-size: 1.1rem;
+    color: var(--muted); letter-spacing: 1px;
+  }
+  .typing {
+    display: inline-block; border-right: 2px solid var(--neon);
+    white-space: nowrap; overflow: hidden;
+    animation: typing 3s steps(40) 0.5s 1 normal both, blink .8s infinite;
+    color: var(--neon); font-weight: bold;
+    margin-top: 15px; font-size: 0.95rem;
+  }
+  @keyframes typing { from { width: 0; } to { width: 100%; } }
+  @keyframes blink { 50% { border-color: transparent; } }
+
+  .hero-buttons {
+    margin-top: 40px; display: flex; gap: 18px;
+    justify-content: center; flex-wrap: wrap;
+  }
+
+  .section { padding: 50px 0; }
+  .section-title {
+    font-size: 1.7rem; color: var(--neon);
+    letter-spacing: 2px; text-align: center;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(0,240,255,0.4);
+  }
+  .section-subtitle {
+    text-align: center; color: var(--muted);
+    margin-bottom: 40px; font-size: 0.95rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 22px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 16px;
+    padding: 28px 22px;
+    transition: .35s;
+    backdrop-filter: blur(8px);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    transition: .5s;
+  }
+  .card:hover {
+    transform: translateY(-6px); border-color: var(--neon);
+    box-shadow: 0 10px 40px rgba(0,240,255,0.25);
+  }
+  .card:hover::before { left: 100%; }
+  .card .icon {
+    font-size: 2.3rem; margin-bottom: 12px; display: block;
+    filter: drop-shadow(0 0 10px var(--neon));
+  }
+  .card h3 {
+    color: var(--neon); letter-spacing: 1px;
+    margin-bottom: 10px; font-size: 1.05rem;
+  }
+  .card p {
+    color: var(--muted); font-size: 0.88rem;
+    line-height: 1.6; margin-bottom: 12px;
+  }
+  .card-btn {
+    padding: 8px 18px; font-size: 0.8rem;
+    border: 1px solid var(--neon); background: transparent;
+    color: var(--neon); border-radius: 8px; cursor: pointer;
+    transition: .3s; letter-spacing: 1px; font-family: inherit;
+  }
+  .card-btn:hover {
+    background: var(--neon); color: var(--bg);
+    box-shadow: 0 0 20px var(--neon);
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px; margin: 30px 0;
+  }
+  .stat {
+    text-align: center; padding: 22px 12px;
+    background: rgba(0,240,255,0.05);
+    border: 1px solid rgba(0,240,255,0.2);
+    border-radius: 12px;
+  }
+  .stat .num {
+    font-size: 2rem; color: var(--neon);
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(0,240,255,0.5);
+  }
+  .stat .label {
+    color: var(--muted); font-size: 0.8rem;
+    margin-top: 5px; letter-spacing: 1px;
+  }
+
+  /* ROADMAP */
+  .roadmap { position: relative; padding-left: 40px; }
+  .roadmap::before {
+    content: ""; position: absolute;
+    left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--neon), var(--neon2));
+    box-shadow: 0 0 10px var(--neon);
+  }
+  .step {
+    position: relative; margin-bottom: 30px;
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 14px;
+    padding: 22px 22px 22px 70px;
+    transition: .3s;
+  }
+  .step:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 30px rgba(0,240,255,0.2);
+    transform: translateX(5px);
+  }
+  .step-num {
+    position: absolute; left: -32px; top: 22px;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon), var(--neon2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; color: var(--bg); font-size: 1.1rem;
+    box-shadow: 0 0 20px rgba(0,240,255,0.6);
+  }
+  .step h3 {
+    color: var(--neon); font-size: 1.15rem;
+    margin-bottom: 8px; letter-spacing: 1px;
+  }
+  .step .duration {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(255,0,229,0.15);
+    color: var(--neon2); font-size: 0.72rem;
+    border-radius: 12px; margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .step p {
+    color: var(--muted); font-size: 0.9rem;
+    line-height: 1.6; margin-bottom: 12px;
+  }
+  .step-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .step-tags span {
+    padding: 3px 10px;
+    background: rgba(0,240,255,0.1);
+    border: 1px solid rgba(0,240,255,0.3);
+    color: var(--neon); font-size: 0.75rem; border-radius: 12px;
+  }
+
+  /* SKILLS */
+  .skill-item { margin-bottom: 14px; }
+  .skill-header {
+    display: flex; justify-content: space-between;
+    margin-bottom: 6px; font-size: 0.88rem;
+  }
+  .skill-header .name { color: var(--text); }
+  .skill-header .pct { color: var(--neon); font-weight: bold; }
+  .skill-bar {
+    height: 8px; background: rgba(0,240,255,0.1);
+    border-radius: 4px; overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    border-radius: 4px; width: 0;
+    transition: width 1.2s ease;
+    box-shadow: 0 0 8px var(--neon);
+  }
+
+  /* MÉTIERS */
+  .job-card {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 14px; padding: 24px;
+    transition: .3s;
+  }
+  .job-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon2);
+    box-shadow: 0 0 30px rgba(255,0,229,0.2);
+  }
+  .job-card .job-icon {
+    font-size: 2.2rem; margin-bottom: 12px; display: block;
+  }
+  .job-card h3 {
+    color: var(--neon2); margin-bottom: 8px;
+    letter-spacing: 1px; font-size: 1.05rem;
+  }
+  .job-card .job-salary {
+    color: var(--neon3); font-weight: bold;
+    font-size: 0.9rem; margin-bottom: 10px; display: block;
+  }
+  .job-card p {
+    color: var(--muted); font-size: 0.86rem; line-height: 1.6;
+  }
+
+  /* FORMATIONS */
+  .formation-card {
+    display: flex; gap: 20px;
+    background: var(--card);
+    border-left: 3px solid var(--neon);
+    border-radius: 12px; padding: 22px;
+    margin-bottom: 18px; transition: .3s;
+  }
+  .formation-card:hover {
+    background: rgba(0,240,255,0.08);
+    transform: translateX(6px);
+    box-shadow: 0 0 25px rgba(0,240,255,0.15);
+  }
+  .formation-card .f-icon {
+    font-size: 2.4rem; flex-shrink: 0;
+    filter: drop-shadow(0 0 10px var(--neon));
+  }
+  .formation-card h3 {
+    color: var(--neon); margin-bottom: 6px;
+    letter-spacing: 1px; font-size: 1.05rem;
+  }
+  .formation-card .f-meta {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(74,222,128,0.15);
+    color: var(--neon3); font-size: 0.72rem;
+    border-radius: 12px; margin-bottom: 8px;
+  }
+  .formation-card p {
+    color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+  }
+
+  /* RESSOURCES */
+  .ressource {
+    display: flex; gap: 18px;
+    padding: 20px;
+    background: rgba(0,240,255,0.03);
+    border-left: 3px solid var(--neon);
+    border-radius: 8px; margin-bottom: 16px;
+    transition: .3s; cursor: pointer;
+  }
+  .ressource:hover {
+    background: rgba(0,240,255,0.08);
+    transform: translateX(5px);
+  }
+  .ressource .r-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .ressource .r-content h4 {
+    color: var(--neon); margin-bottom: 6px; font-size: 1rem;
+  }
+  .ressource .r-content p {
+    color: var(--muted); font-size: 0.88rem; line-height: 1.5;
+  }
+  .ressource .r-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(0,240,255,0.15);
+    color: var(--neon); border-radius: 12px;
+    font-size: 0.7rem; margin-top: 8px; letter-spacing: 1px;
+  }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 12px; margin-bottom: 12px;
+    overflow: hidden; transition: .3s;
+  }
+  .faq-item:hover { border-color: var(--neon); }
+  .faq-question {
+    padding: 18px 22px; cursor: pointer;
+    display: flex; justify-content: space-between;
+    align-items: center; color: var(--text);
+    font-weight: 600; font-size: 0.95rem; transition: .3s;
+  }
+  .faq-question:hover { color: var(--neon); }
+  .faq-question .arrow {
+    color: var(--neon); font-size: 1.2rem;
+    transition: transform .3s;
+  }
+  .faq-item.open .faq-question .arrow { transform: rotate(180deg); }
+  .faq-answer {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .4s ease;
+    padding: 0 22px; color: var(--muted);
+    font-size: 0.88rem; line-height: 1.7;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px; padding: 0 22px 18px;
+  }
+
+  /* CONTACT */
+  .contact-card {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    padding: 30px 22px;
+  }
+  .contact-card .icon {
+    font-size: 2.3rem; margin-bottom: 12px;
+    filter: drop-shadow(0 0 10px var(--neon));
+  }
+  .contact-card h3 {
+    color: var(--neon); margin-bottom: 8px;
+    letter-spacing: 1px; font-size: 1rem;
+  }
+  .contact-card p {
+    color: var(--muted); font-size: 0.88rem; margin-bottom: 5px;
+  }
+  .contact-card a {
+    color: var(--neon); text-decoration: none;
+    font-weight: 600; margin-top: 6px;
+    display: inline-block; transition: .3s;
+  }
+  .contact-card a:hover { text-shadow: 0 0 10px var(--neon); }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; color: var(--neon);
+    font-size: 0.82rem; margin-bottom: 7px; letter-spacing: 1px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 13px;
+    background: rgba(0,240,255,0.05);
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 8px; color: var(--text);
+    font-size: 0.92rem; outline: none;
+    transition: .3s; font-family: inherit;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--neon);
+    box-shadow: 0 0 15px rgba(0,240,255,0.3);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #4a6a82; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ===== FORMATION (modules) ===== */
+  .welcome {
+    background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(255,0,229,0.05));
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 16px; padding: 30px;
+    margin-bottom: 35px; text-align: center;
+  }
+  .welcome h1 {
+    font-size: 1.8rem; color: var(--neon);
+    text-shadow: 0 0 15px rgba(0,240,255,0.5);
+    margin-bottom: 10px;
+  }
+  .welcome p { color: var(--muted); font-size: 0.95rem; }
+  .global-progress {
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(0,240,255,0.2);
+  }
+  .global-progress .gp-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; margin-bottom: 8px;
+  }
+  .global-progress .gp-label .pct {
+    color: var(--neon); font-weight: bold;
+  }
+  .bar {
+    height: 10px; background: rgba(0,240,255,0.1);
+    border-radius: 5px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    border-radius: 5px; transition: width 0.8s ease;
+    box-shadow: 0 0 10px var(--neon);
+  }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .module-card {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 16px; padding: 25px;
+    cursor: pointer; transition: .35s;
+    position: relative; overflow: hidden;
+  }
+  .module-card::before {
+    content: ""; position: absolute; top: 0; left: -100%;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    transition: .5s;
+  }
+  .module-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon);
+    box-shadow: 0 10px 40px rgba(0,240,255,0.25);
+  }
+  .module-card:hover::before { left: 100%; }
+  .module-card.completed { border-color: var(--neon3); }
+  .module-card .mc-icon {
+    font-size: 2.5rem; margin-bottom: 12px;
+    display: block; filter: drop-shadow(0 0 10px var(--neon));
+  }
+  .module-card h3 {
+    color: var(--neon); font-size: 1.1rem;
+    margin-bottom: 8px; letter-spacing: 1px;
+  }
+  .module-card p {
+    color: var(--muted); font-size: 0.85rem;
+    line-height: 1.5; margin-bottom: 16px;
+  }
+  .module-card .mc-progress { margin-bottom: 14px; }
+  .module-card .mc-progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.78rem; color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .module-card .mc-progress-label .done { color: var(--neon3); }
+  .module-card .mc-btn {
+    width: 100%; padding: 10px;
+    border: 1px solid var(--neon);
+    background: transparent; color: var(--neon);
+    border-radius: 8px; cursor: pointer;
+    transition: .3s; font-family: inherit;
+    font-size: 0.85rem; letter-spacing: 1px; font-weight: 600;
+  }
+  .module-card .mc-btn:hover {
+    background: var(--neon); color: var(--bg);
+  }
+  .module-card.completed .mc-btn {
+    border-color: var(--neon3); color: var(--neon3);
+  }
+  .module-card.completed .mc-btn:hover {
+    background: var(--neon3); color: var(--bg);
+  }
+
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent;
+    border: 1px solid rgba(0,240,255,0.3);
+    color: var(--muted); padding: 8px 16px;
+    border-radius: 8px; cursor: pointer;
+    margin-bottom: 20px; font-size: 0.85rem;
+    transition: .3s; font-family: inherit;
+  }
+  .back-btn:hover { color: var(--neon); border-color: var(--neon); }
+
+  .module-header {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 16px; padding: 30px;
+    margin-bottom: 25px; text-align: center;
+  }
+  .module-header .mh-icon {
+    font-size: 3rem; margin-bottom: 10px; display: block;
+  }
+  .module-header h1 {
+    color: var(--neon); font-size: 1.6rem; margin-bottom: 8px;
+    text-shadow: 0 0 15px rgba(0,240,255,0.4);
+  }
+  .module-header p { color: var(--muted); font-size: 0.9rem; }
+
+  .lessons-list { display: flex; flex-direction: column; gap: 12px; }
+  .lesson-item {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.2);
+    border-radius: 12px; padding: 18px 22px;
+    cursor: pointer; display: flex; align-items: center;
+    gap: 15px; transition: .3s;
+  }
+  .lesson-item:hover {
+    border-color: var(--neon);
+    transform: translateX(5px);
+    box-shadow: 0 0 25px rgba(0,240,255,0.15);
+  }
+  .lesson-item.done { border-color: var(--neon3); }
+  .lesson-item .li-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(0,240,255,0.1);
+    border: 1px solid rgba(0,240,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--neon); font-weight: bold; flex-shrink: 0;
+  }
+  .lesson-item.done .li-num {
+    background: var(--neon3); color: var(--bg);
+    border-color: var(--neon3);
+    box-shadow: 0 0 15px var(--neon3);
+  }
+  .lesson-item .li-info { flex: 1; }
+  .lesson-item .li-info h4 {
+    color: var(--text); font-size: 1rem; margin-bottom: 4px;
+  }
+  .lesson-item .li-info .li-meta {
+    color: var(--muted); font-size: 0.8rem;
+  }
+  .lesson-item .li-arrow { color: var(--neon); font-size: 1.2rem; }
+
+  .lesson-content {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 16px; padding: 35px;
+    margin-bottom: 25px; line-height: 1.75;
+  }
+  .lesson-content h2 {
+    color: var(--neon); font-size: 1.4rem;
+    margin: 20px 0 15px; padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0,240,255,0.2);
+  }
+  .lesson-content h2:first-child { margin-top: 0; }
+  .lesson-content h3 {
+    color: var(--neon2); font-size: 1.1rem;
+    margin: 20px 0 10px;
+  }
+  .lesson-content p {
+    color: var(--text); margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+  .lesson-content ul, .lesson-content ol {
+    margin: 12px 0 16px 25px; color: var(--text);
+  }
+  .lesson-content li {
+    margin-bottom: 8px; font-size: 0.95rem;
+  }
+  .lesson-content li strong { color: var(--neon); }
+  .lesson-content pre {
+    background: rgba(0,0,0,0.5);
+    border-left: 3px solid var(--neon);
+    padding: 18px 20px; border-radius: 8px;
+    margin: 16px 0; overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 0.88rem; color: #a5e8ff; line-height: 1.6;
+  }
+  .lesson-content code {
+    background: rgba(0,240,255,0.1);
+    color: var(--neon); padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+  .lesson-content pre code {
+    background: transparent; color: inherit; padding: 0;
+  }
+
+  .quiz-header {
+    background: linear-gradient(135deg, rgba(255,0,229,0.1), rgba(0,240,255,0.1));
+    border: 1px solid var(--neon2);
+    border-radius: 16px; padding: 22px;
+    margin-bottom: 25px; text-align: center;
+  }
+  .quiz-header h2 {
+    color: var(--neon2); font-size: 1.3rem; margin-bottom: 6px;
+  }
+  .quiz-header p { color: var(--muted); font-size: 0.88rem; }
+
+  .question {
+    background: var(--card);
+    border: 1px solid rgba(0,240,255,0.25);
+    border-radius: 14px; padding: 25px;
+    margin-bottom: 18px;
+  }
+  .question .q-title {
+    color: var(--text); font-size: 1rem;
+    font-weight: 600; margin-bottom: 16px;
+    display: flex; gap: 10px;
+  }
+  .question .q-num {
+    background: var(--neon); color: var(--bg);
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; flex-shrink: 0; font-weight: bold;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0,240,255,0.03);
+    border: 1px solid rgba(0,240,255,0.2);
+    border-radius: 8px; cursor: pointer;
+    transition: .3s; font-size: 0.92rem;
+  }
+  .option:hover {
+    background: rgba(0,240,255,0.08);
+    border-color: var(--neon);
+  }
+  .option input[type="radio"] { display: none; }
+  .option .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(0,240,255,0.5);
+    flex-shrink: 0; transition: .3s;
+    position: relative;
+  }
+  .option.selected .radio-dot {
+    border-color: var(--neon);
+    box-shadow: 0 0 10px var(--neon);
+  }
+  .option.selected .radio-dot::after {
+    content: ""; position: absolute; inset: 3px;
+    background: var(--neon); border-radius: 50%;
+  }
+  .option.selected {
+    background: rgba(0,240,255,0.12);
+    border-color: var(--neon);
+  }
+  .option.correct {
+    background: rgba(74,222,128,0.15);
+    border-color: var(--neon3);
+  }
+  .option.correct .radio-dot { border-color: var(--neon3); }
+  .option.correct .radio-dot::after { background: var(--neon3); }
+  .option.wrong {
+    background: rgba(239,68,68,0.15);
+    border-color: #ef4444;
+  }
+  .option.wrong .radio-dot { border-color: #ef4444; }
+  .option.wrong .radio-dot::after { background: #ef4444; }
+
+  .explanation {
+    margin-top: 14px; padding: 14px 18px;
+    background: rgba(0,240,255,0.08);
+    border-left: 3px solid var(--neon);
+    border-radius: 6px; color: var(--muted);
+    font-size: 0.88rem; line-height: 1.6;
+    display: none;
+  }
+  .question.checked .explanation { display: block; }
+  .question.correct-q .explanation { border-left-color: var(--neon3); }
+  .question.wrong-q .explanation { border-left-color: #ef4444; }
+
+  .results {
+    background: var(--card); border: 1px solid var(--neon);
+    border-radius: 20px; padding: 45px 30px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(0,240,255,0.25);
+  }
+  .results .r-icon {
+    font-size: 4rem; margin-bottom: 15px; display: block;
+  }
+  .results h2 {
+    font-size: 1.8rem; color: var(--neon);
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(0,240,255,0.5);
+  }
+  .results .r-score {
+    font-size: 3.5rem; font-weight: bold;
+    margin: 20px 0; color: var(--neon3);
+    text-shadow: 0 0 25px var(--neon3);
+  }
+  .results p {
+    color: var(--muted); margin-bottom: 20px;
+    font-size: 0.95rem;
+  }
+  .results .r-actions {
+    display: flex; gap: 12px;
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .certificate {
+    background: linear-gradient(135deg, #0a1423, #050810);
+    border: 3px solid var(--neon);
+    border-radius: 20px; padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(0,240,255,0.4),
+                inset 0 0 60px rgba(0,240,255,0.05);
+    position: relative; overflow: hidden;
+  }
+  .certificate::before {
+    content: ""; position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 12px; pointer-events: none;
+  }
+  .certificate .cert-badge {
+    font-size: 5rem; margin-bottom: 10px; display: block;
+  }
+  .certificate h1 {
+    font-size: 2rem; color: var(--neon);
+    letter-spacing: 4px;
+    text-shadow: 0 0 25px rgba(0,240,255,0.6);
+    margin-bottom: 8px;
+  }
+  .certificate .cert-sub {
+    color: var(--neon2); letter-spacing: 3px;
+    font-size: 0.9rem; margin-bottom: 30px;
+  }
+  .certificate .cert-line {
+    width: 100px; height: 2px; background: var(--neon);
+    margin: 25px auto; box-shadow: 0 0 10px var(--neon);
+  }
+  .certificate .cert-name {
+    font-size: 2.4rem; color: var(--text);
+    font-weight: bold; letter-spacing: 2px;
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+  .certificate p {
+    color: var(--muted); font-size: 0.95rem; margin: 10px 0;
+  }
+  .certificate .cert-date {
+    margin-top: 30px; color: var(--neon);
+    font-size: 0.85rem; letter-spacing: 2px;
+  }
+  .certificate .cert-seal {
+    font-size: 3rem; margin-top: 15px;
+    filter: drop-shadow(0 0 20px var(--neon));
+  }
+
+  /* ===== TOAST (descendu à 10px du bas) ===== */
+  .toast {
+    position: fixed; bottom: 10px; left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: rgba(0,240,255,0.15);
+    border: 1px solid var(--neon);
+    color: var(--neon); padding: 14px 26px;
+    border-radius: 10px; font-size: 0.88rem;
+    box-shadow: 0 0 25px rgba(0,240,255,0.4);
+    transition: .4s; z-index: 9999;
+    backdrop-filter: blur(10px);
+    max-width: 90%; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center; padding: 30px 20px;
+    border-top: 1px solid rgba(0,240,255,0.2);
+    color: #557a94; font-size: 0.82rem;
+    letter-spacing: 1px;
+  }
+  footer span { color: var(--neon); }
+
+  @media (max-width: 800px) {
+    header { padding: 12px 16px; }
+    .nav-tabs { padding: 8px 16px; top: 58px; }
+    .header-info span:not(.keep) { display: none; }
+    main { padding: 25px 15px 40px; }
+    .lesson-content, .question, .results, .certificate { padding: 22px; }
+    .certificate h1 { font-size: 1.5rem; letter-spacing: 2px; }
+    .certificate .cert-name { font-size: 1.6rem; }
+    .welcome h1 { font-size: 1.4rem; }
+    .menu-panel { width: 260px; }
+    .roadmap { padding-left: 28px; }
+    .step-num { width: 40px; height: 40px; left: -26px; font-size: 0.95rem; }
+    .step { padding: 18px 18px 18px 55px; }
+    .formation-card { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== ENTRY SCREEN ===== -->
+  <div id="entry">
+    <div class="entry-box">
+      <div class="logo">🎓 CYBERSPACE</div>
+      <p class="sub">Formation complète pour devenir informaticien</p>
+      <input type="text" id="nameInput" placeholder="Ton prénom" maxlength="20">
+      <button class="btn full" onclick="startApp()">🚀 Commencer</button>
+      <div class="or">OU</div>
+      <button class="entry-link" onclick="openLoginModal()">🔐 J'ai déjà un compte</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="logo-nav" onclick="goTo('accueil')">🎓 CYBER<span>SPACE</span></div>
+      <div class="header-info">
+        <span class="keep">👤 <strong id="headerName">—</strong></span>
+        <span id="headerProgress">0%</span>
+        <button class="menu-toggle" onclick="toggleMenu()" title="Menu">☰</button>
+      </div>
+    </header>
+
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-page="accueil" onclick="goTo('accueil')">🏠 Accueil</button>
+      <button class="nav-tab" data-page="parcours" onclick="goTo('parcours')">🗺️ Parcours</button>
+      <button class="nav-tab" data-page="metiers" onclick="goTo('metiers')">💼 Métiers</button>
+      <button class="nav-tab" data-page="formations" onclick="goTo('formations')">🎓 Formations</button>
+      <button class="nav-tab" data-page="ressources" onclick="goTo('ressources')">📚 Ressources</button>
+      <button class="nav-tab" data-page="faq" onclick="goTo('faq')">❓ FAQ</button>
+      <button class="nav-tab" data-page="formation" onclick="goTo('formation')">🚀 Formation</button>
+      <button class="nav-tab" data-page="contact" onclick="goTo('contact')">📧 Contact</button>
+    </div>
+
+    <main>
+      <!-- ============ ACCUEIL ============ -->
+      <section class="page active" id="page-accueil">
+        <div class="hero">
+          <h1>DEVENIR INFORMATICIEN</h1>
+          <p class="subtitle">Ton guide complet pour réussir dans la tech</p>
+          <div class="typing">&gt; Ton parcours commence maintenant...</div>
+          <div class="hero-buttons">
+            <button class="btn" onclick="goTo('formation')">🎓 Commencer la formation</button>
+            <button class="btn secondary" onclick="goTo('parcours')">🗺️ Voir le parcours</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">📊 L'informatique en chiffres</h2>
+          <p class="section-subtitle">Un secteur qui recrute massivement</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="num" data-target="120">0</div>
+              <div class="label">Milliers d'emplois</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-target="45000">0</div>
+              <div class="label">Postes / an</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-target="40">0</div>
+              <div class="label">K€ salaire moyen</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-target="7">0</div>
+              <div class="label">Métiers qui recrutent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">🎯 Pourquoi devenir informaticien ?</h2>
+          <p class="section-subtitle">5 raisons de se lancer</p>
+          <div class="grid-3">
+            <div class="card">
+              <span class="icon">💰</span>
+              <h3>Bien payé</h3>
+              <p>Salaires attractifs dès le début et progression rapide selon les compétences.</p>
+            </div>
+            <div class="card">
+              <span class="icon">🌍</span>
+              <h3>Télétravail</h3>
+              <p>Possibilité de travailler à distance, en freelance ou dans le monde entier.</p>
+            </div>
+            <div class="card">
+              <span class="icon">📈</span>
+              <h3>Fort recrutement</h3>
+              <p>Des dizaines de milliers de postes non pourvus chaque année.</p>
+            </div>
+            <div class="card">
+              <span class="icon">🧠</span>
+              <h3>Apprentissage continu</h3>
+              <p>Un domaine qui évolue en permanence, parfait si tu aimes apprendre.</p>
+            </div>
+            <div class="card">
+              <span class="icon">🚀</span>
+              <h3>Créativité</h3>
+              <p>Tu peux créer des applications, sites, jeux, outils qui ont un impact.</p>
+            </div>
+            <div class="card">
+              <span class="icon">🎓</span>
+              <h3>Accessible</h3>
+              <p>Pas besoin d'un diplôme prestigieux : les compétences priment.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PARCOURS ============ -->
+      <section class="page" id="page-parcours">
+        <div class="section">
+          <h2 class="section-title">🗺️ Parcours d'apprentissage</h2>
+          <p class="section-subtitle">De zéro à informaticien professionnel — étape par étape</p>
+
+          <div class="roadmap">
+            <div class="step">
+              <div class="step-num">01</div>
+              <span class="duration">📅 1–2 mois</span>
+              <h3>Les fondamentaux</h3>
+              <p>Découvre comment fonctionne un ordinateur, le web et les bases de la logique de programmation. Commence par HTML/CSS puis Python ou JavaScript.</p>
+              <div class="step-tags">
+                <span>Logique</span><span>HTML/CSS</span><span>Python</span><span>Terminal</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <span class="duration">📅 3–6 mois</span>
+              <h3>Choisir une spécialité</h3>
+              <p>Dev web, mobile, data, cybersécurité, système/réseau… Explore plusieurs pistes avant de choisir celle qui te motive.</p>
+              <div class="step-tags">
+                <span>Web</span><span>Mobile</span><span>Data</span><span>Cybersécurité</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <span class="duration">📅 6–12 mois</span>
+              <h3>Approfondir les outils</h3>
+              <p>Maîtrise les outils de la spécialité : Git, GitHub, bases de données, frameworks, Linux, cloud.</p>
+              <div class="step-tags">
+                <span>Git</span><span>SQL</span><span>Linux</span><span>Docker</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">04</div>
+              <span class="duration">📅 Continu</span>
+              <h3>Réaliser des projets</h3>
+              <p>Construis 3 à 5 projets concrets, publiés sur GitHub. C'est ton portfolio.</p>
+              <div class="step-tags">
+                <span>Portfolio</span><span>GitHub</span><span>Projets</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">05</div>
+              <span class="duration">📅 2–3 mois</span>
+              <h3>Préparer sa recherche</h3>
+              <p>CV technique, LinkedIn optimisé, préparation aux entretiens techniques.</p>
+              <div class="step-tags">
+                <span>CV</span><span>LinkedIn</span><span>Entretiens</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">06</div>
+              <span class="duration">📅 Après</span>
+              <h3>Ne jamais arrêter</h3>
+              <p>L'informatique évolue : continue d'apprendre, suis les tendances, partage.</p>
+              <div class="step-tags">
+                <span>Veille</span><span>Communauté</span><span>Contribution</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">📊 Compétences à développer</h2>
+          <p class="section-subtitle">Niveau de maîtrise recommandé</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>💻 Compétences techniques</h3>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Logique & algorithmique</span><span class="pct">90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Programmation (Python / JS)</span><span class="pct">85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Git & GitHub</span><span class="pct">75%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Bases de données SQL</span><span class="pct">70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Linux & ligne de commande</span><span class="pct">65%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>🎯 Compétences humaines</h3>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Résolution de problèmes</span><span class="pct">95%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Autonomie & recherche</span><span class="pct">90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Communication</span><span class="pct">75%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Travail en équipe</span><span class="pct">80%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span class="name">Curiosité & veille</span><span class="pct">100%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MÉTIERS ============ -->
+      <section class="page" id="page-metiers">
+        <div class="section">
+          <h2 class="section-title">💼 Les métiers de l'informatique</h2>
+          <p class="section-subtitle">Découvre les spécialités qui recrutent</p>
+          <div class="grid-3">
+            <div class="job-card">
+              <span class="job-icon">👨‍💻</span>
+              <h3>Développeur Web</h3>
+              <span class="job-salary">💰 35–60 K€ / an</span>
+              <p>Crée des sites, applications et API. Le métier le plus accessible pour démarrer.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">📱</span>
+              <h3>Développeur Mobile</h3>
+              <span class="job-salary">💰 40–65 K€ / an</span>
+              <p>Développe des apps iOS/Android avec Swift, Kotlin ou Flutter.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">🔐</span>
+              <h3>Analyste Cybersécurité</h3>
+              <span class="job-salary">💰 45–80 K€ / an</span>
+              <p>Protège les systèmes contre les attaques, audite et sécurise les données.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">⚙️</span>
+              <h3>DevOps Engineer</h3>
+              <span class="job-salary">💰 50–90 K€ / an</span>
+              <p>Automatise le déploiement, gère les infrastructures cloud.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">📊</span>
+              <h3>Data Scientist</h3>
+              <span class="job-salary">💰 50–95 K€ / an</span>
+              <p>Analyse les données, construit des modèles de machine learning et IA.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">🖥️</span>
+              <h3>Administrateur Systèmes</h3>
+              <span class="job-salary">💰 35–55 K€ / an</span>
+              <p>Gère les serveurs, réseaux et utilisateurs d'une organisation.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">🎨</span>
+              <h3>UX/UI Designer</h3>
+              <span class="job-salary">💰 38–65 K€ / an</span>
+              <p>Conçoit les interfaces et l'expérience utilisateur des produits digitaux.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">🎮</span>
+              <h3>Développeur Jeux Vidéo</h3>
+              <span class="job-salary">💰 35–70 K€ / an</span>
+              <p>Programme des jeux avec Unity, Unreal Engine ou Godot.</p>
+            </div>
+            <div class="job-card">
+              <span class="job-icon">🤖</span>
+              <h3>Ingénieur IA</h3>
+              <span class="job-salary">💰 60–120 K€ / an</span>
+              <p>Conçoit des modèles d'IA, LLM, systèmes de vision par ordinateur.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FORMATIONS ============ -->
+      <section class="page" id="page-formations">
+        <div class="section">
+          <h2 class="section-title">🎓 Se former à l'informatique</h2>
+          <p class="section-subtitle">Toutes les voies pour apprendre — choisis celle qui te correspond</p>
+
+          <div class="formation-card">
+            <div class="f-icon">📚</div>
+            <div>
+              <h3>Autodidacte (gratuit)</h3>
+              <span class="f-meta">⏱️ 1–3 ans · 💰 Gratuit</span>
+              <p>Apprends seul avec des ressources gratuites : OpenClassrooms, freeCodeCamp, LeetCode, YouTube.</p>
+            </div>
+          </div>
+          <div class="formation-card">
+            <div class="f-icon">⚡</div>
+            <div>
+              <h3>Bootcamp intensif</h3>
+              <span class="f-meta">⏱️ 3–6 mois · 💰 5 000–15 000 €</span>
+              <p>Formation accélérée et professionnalisante (Le Wagon, Ironhack…).</p>
+            </div>
+          </div>
+          <div class="formation-card">
+            <div class="f-icon">🎓</div>
+            <div>
+              <h3>BTS / BUT Informatique</h3>
+              <span class="f-meta">⏱️ 2–3 ans · 💰 Public (quasi gratuit)</span>
+              <p>Diplôme d'État reconnu, formation solide par alternance ou en présentiel.</p>
+            </div>
+          </div>
+          <div class="formation-card">
+            <div class="f-icon">🏫</div>
+            <div>
+              <h3>École d'ingénieur</h3>
+              <span class="f-meta">⏱️ 5 ans · 💰 Public / privé</span>
+              <p>Formation d'excellence (EPITECH, INSA, EPITA…).</p>
+            </div>
+          </div>
+          <div class="formation-card">
+            <div class="f-icon">📜</div>
+            <div>
+              <h3>Certifications professionnelles</h3>
+              <span class="f-meta">⏱️ 2–6 mois · 💰 200–2 000 €</span>
+              <p>AWS, Google Cloud, Cisco CCNA, CompTIA Security+. Reconnues mondialement.</p>
+            </div>
+          </div>
+          <div class="formation-card">
+            <div class="f-icon">🔁</div>
+            <div>
+              <h3>Alternance</h3>
+              <span class="f-meta">⏱️ 1–3 ans · 💰 Rémunéré</span>
+              <p>Étudie et travaille en entreprise en même temps. Le combo gagnant.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESSOURCES ============ -->
+      <section class="page" id="page-ressources">
+        <div class="section">
+          <h2 class="section-title">📚 Ressources pour apprendre</h2>
+          <p class="section-subtitle">Les meilleures plateformes pour progresser</p>
+          <div class="grid-3">
+            <div class="card">
+              <span class="icon">🎓</span>
+              <h3>OpenClassrooms</h3>
+              <p>Cours gratuits et parcours diplômants en français. Parfait pour débuter.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture d\'OpenClassrooms...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">💻</span>
+              <h3>freeCodeCamp</h3>
+              <p>Formation gratuite complète en développement web, avec certifications.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de freeCodeCamp...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">📺</span>
+              <h3>YouTube</h3>
+              <p>Des milliers de tutoriels gratuits (Graven, Leo Dmn, Coding with Mosh…).</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de YouTube...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">🏆</span>
+              <h3>LeetCode</h3>
+              <p>Entraîne-toi aux algorithmes pour les entretiens techniques.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de LeetCode...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">🐙</span>
+              <h3>GitHub</h3>
+              <p>Héberge tes projets, contribue à l'open source, construis ton portfolio.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de GitHub...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">📖</span>
+              <h3>MDN Web Docs</h3>
+              <p>La référence officielle pour HTML, CSS, JavaScript et les API web.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de MDN...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">💬</span>
+              <h3>Stack Overflow</h3>
+              <p>La communauté de développeurs où tu trouveras réponse à tout.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de Stack Overflow...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">🎯</span>
+              <h3>Codewars</h3>
+              <p>Résous des katas de programmation et améliore ta logique.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de Codewars...')">Visiter</button>
+            </div>
+            <div class="card">
+              <span class="icon">📱</span>
+              <h3>Roadmap.sh</h3>
+              <p>Des roadmaps visuels pour chaque métier de développeur.</p>
+              <button class="card-btn" onclick="showToast('🔗 Ouverture de Roadmap.sh...')">Visiter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="page" id="page-faq">
+        <div class="section">
+          <h2 class="section-title">❓ Questions fréquentes</h2>
+          <p class="section-subtitle">Tout ce que tu te demandes avant de te lancer</p>
+
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Faut-il un diplôme pour devenir informaticien ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Non ! Beaucoup de développeurs sont autodidactes. Ce qui compte avant tout, ce sont tes compétences et ton portfolio. Un diplôme aide pour certains postes ou pays, mais l'informatique est un des rares domaines où le savoir-faire prime.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Quel langage choisir pour commencer ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Si tu veux créer des sites : <b>HTML/CSS puis JavaScript</b>. Si tu veux comprendre la programmation en général : <b>Python</b> est le meilleur choix. Évite de commencer par du C++ ou du Rust, trop complexes.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Combien de temps pour trouver un premier job ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              En autodidacte motivé : 12 à 24 mois. En bootcamp : 6 à 9 mois. En alternance : le temps de la formation. Tout dépend de ton rythme et du marché local.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Faut-il être bon en maths ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Pour le développement web, non. Pour la data science, l'IA ou la 3D, oui, mais les bases suffisent souvent. La logique compte plus que les mathématiques avancées.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Puis-je me reconvertir à 30, 40 ou 50 ans ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Absolument ! L'informatique attire énormément de profils en reconversion. Ton expérience passée est un atout (communication, gestion, secteur métier).
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Combien gagne un informaticien débutant ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              En France : entre 32 et 42 K€ brut par an pour un développeur junior. En cybersécurité ou data : 38 à 50 K€. Après 3-5 ans : 50–70 K€.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Faut-il un ordinateur puissant ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Non, un ordinateur correct suffit pour commencer (8 Go RAM, SSD). Tu peux tout à fait apprendre sur un PC à 500 € ou un vieux Mac.
+            </div>
+          </div>
+          <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+              <span>Comment rester motivé ?</span>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-answer">
+              Fixe-toi de petits objectifs hebdomadaires, rejoins des communautés (Discord, forums), construis des projets qui te passionnent.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FORMATION (modules) ============ -->
+      <section class="page" id="page-formation">
+        <div id="formationContent"></div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="page" id="page-contact">
+        <div class="section">
+          <h2 class="section-title">📧 Contact & accompagnement</h2>
+          <p class="section-subtitle">Une question ? Écris-nous</p>
+          <div class="grid-3">
+            <div class="card contact-card">
+              <span class="icon">📞</span>
+              <h3>Téléphone</h3>
+              <p>Du lundi au vendredi, 9h–19h</p>
+              <a href="tel:+33783907431">07 83 90 74 31</a>
+            </div>
+            <div class="card contact-card">
+              <span class="icon">✉️</span>
+              <h3>Email</h3>
+              <p>Réponse sous 24h</p>
+              <a href="mailto:mathis.joffroy@icloud.com">mathis.joffroy@icloud.com</a>
+            </div>
+            <div class="card contact-card">
+              <span class="icon">💬</span>
+              <h3>Discord</h3>
+              <p>Communauté active 24/7</p>
+              <a onclick="showToast('💬 Invitation Discord envoyée !')">Rejoindre</a>
+            </div>
+          </div>
+          <div class="card" style="max-width: 700px; margin: 40px auto 0;">
+            <span class="icon">📝</span>
+            <h3>Parle-nous de ton projet</h3>
+            <form onsubmit="sendContact(event)">
+              <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="contactName" placeholder="Votre nom" required>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="contactEmail" placeholder="vous@exemple.fr" required>
+              </div>
+              <div class="form-group">
+                <label>Ton niveau actuel</label>
+                <select id="contactLevel">
+                  <option>Débutant complet</option>
+                  <option>Quelques bases</option>
+                  <option>Intermédiaire</option>
+                  <option>Avancé / reconversion</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea id="contactMessage" placeholder="Parle-nous de ton parcours, tes questions..."></textarea>
+              </div>
+              <button type="submit" class="btn" style="width: 100%;">📤 Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © 2025 <span>CYBERSPACE ACADEMY</span> — Formation Devenir Informaticien
+    </footer>
+  </div>
+
+  <!-- ===== MENU PANEL ===== -->
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+  <aside class="menu-panel" id="menuPanel">
+    <div class="menu-header">
+      <div class="menu-avatar">👤</div>
+      <div class="menu-name" id="menuName">Invité</div>
+      <div class="menu-status" id="menuStatus">Non connecté</div>
+    </div>
+    <button class="menu-item" id="loginMenuItem" onclick="openLoginModal()">
+      <span class="menu-icon">🔐</span> <span>Se connecter</span>
+    </button>
+    <button class="menu-item" id="logoutMenuItem" onclick="logout()" style="display:none;">
+      <span class="menu-icon">🚪</span> <span>Se déconnecter</span>
+    </button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" onclick="goTo('accueil'); closeMenu();">
+      <span class="menu-icon">🏠</span> <span>Accueil</span>
+    </button>
+    <button class="menu-item" onclick="goTo('formation'); closeMenu();">
+      <span class="menu-icon">🎓</span> <span>Ma formation</span>
+    </button>
+    <button class="menu-item" onclick="changeName();">
+      <span class="menu-icon">✏️</span> <span>Changer de prénom</span>
+    </button>
+    <button class="menu-item" onclick="confirmReset(); closeMenu();">
+      <span class="menu-icon">🔄</span> <span>Réinitialiser</span>
+    </button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" onclick="showAbout();">
+      <span class="menu-icon">ℹ️</span> <span>À propos</span>
+    </button>
+  </aside>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeLoginModal()">✕</button>
+      <div id="loginForm">
+        <h2>🔐 CONNEXION</h2>
+        <p class="sub">Retrouve ta progression</p>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Mot de passe">
+        <button class="btn full" onclick="doLogin()">Se connecter</button>
+        <p class="modal-switch">
+          Pas de compte ? <a onclick="showSignup()">S'inscrire</a>
+        </p>
+      </div>
+      <div id="signupForm" style="display:none;">
+        <h2>✨ INSCRIPTION</h2>
+        <p class="sub">Crée ton compte</p>
+        <input type="text" id="signupName" placeholder="Prénom" maxlength="20">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPassword" placeholder="Mot de passe (min 6)">
+        <button class="btn full" onclick="doSignup()">S'inscrire</button>
+        <p class="modal-switch">
+          Déjà inscrit ? <a onclick="showLogin()">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+<script>
+/* ====================================================== */
+/* DATA — MODULES                                         */
+/* ====================================================== */
+const MODULES = [
+  {
+    id: 'm1', icon: '🖥️', title: "Les bases de l'informatique",
+    desc: "Comprendre l'ordinateur, Internet et la logique de programmation.",
+    lessons: [
+      {
+        id: 'l1-1', title: "L'ordinateur et ses composants", duration: '15 min',
+        content: `
+          <h2>🖥️ L'ordinateur et ses composants</h2>
+          <p>Un ordinateur est une machine qui traite des informations. Voici les composants essentiels :</p>
+          <ul>
+            <li><strong>Processeur (CPU)</strong> : le cerveau, il exécute les instructions</li>
+            <li><strong>Mémoire RAM</strong> : mémoire à court terme, rapide mais volatile</li>
+            <li><strong>SSD / Disque dur</strong> : stockage permanent des données</li>
+            <li><strong>Carte graphique (GPU)</strong> : gère l'affichage et les calculs lourds</li>
+            <li><strong>Carte mère</strong> : connecte tous les composants entre eux</li>
+          </ul>
+          <h3>Le système d'exploitation</h3>
+          <p>Windows, macOS ou Linux : c'est le logiciel qui fait le lien entre le matériel et les applications.</p>
+        `,
+        quiz: [
+          { q: "Quel composant est le cerveau de l'ordinateur ?",
+            options: ["La carte graphique", "Le processeur (CPU)", "La mémoire RAM", "Le SSD"],
+            answer: 1,
+            explanation: "Le processeur (CPU) exécute les instructions et réalise tous les calculs." },
+          { q: "Quel est le rôle du système d'exploitation ?",
+            options: ["Jouer de la musique", "Faire le lien entre matériel et applications", "Stocker les fichiers", "Afficher les images"],
+            answer: 1,
+            explanation: "Le système d'exploitation gère les ressources et permet aux applications de communiquer avec le matériel." }
+        ]
+      },
+      {
+        id: 'l1-2', title: "Internet et le Web", duration: '15 min',
+        content: `
+          <h2>🌐 Internet et le Web</h2>
+          <p><strong>Internet</strong> est un réseau mondial qui relie des millions d'ordinateurs. Le <strong>Web</strong> est un service qui utilise Internet.</p>
+          <h3>HTML, CSS, JavaScript</h3>
+          <ul>
+            <li><strong>HTML</strong> : structure</li>
+            <li><strong>CSS</strong> : apparence</li>
+            <li><strong>JavaScript</strong> : interactivité</li>
+          </ul>
+        `,
+        quiz: [
+          { q: "Que signifie HTML ?",
+            options: ["HyperText Markup Language", "High Tech Modern Language", "Home Tool Markup Language", "Hyperlink Text Machine Layer"],
+            answer: 0,
+            explanation: "HTML = HyperText Markup Language." },
+          { q: "Quel langage gère l'apparence d'une page web ?",
+            options: ["HTML", "CSS", "JavaScript", "Python"],
+            answer: 1,
+            explanation: "CSS contrôle l'apparence : couleurs, polices, mise en page." }
+        ]
+      },
+      {
+        id: 'l1-3', title: "La logique algorithmique", duration: '20 min',
+        content: `
+          <h2>🧠 La logique algorithmique</h2>
+          <p>Un <strong>algorithme</strong> est une suite d'instructions pour résoudre un problème.</p>
+          <h3>Les 3 structures de contrôle</h3>
+          <ul>
+            <li><strong>Séquence</strong> : instructions l'une après l'autre</li>
+            <li><strong>Condition</strong> : si... alors... sinon...</li>
+            <li><strong>Boucle</strong> : répéter des instructions</li>
+          </ul>
+        `,
+        quiz: [
+          { q: "Qu'est-ce qu'un algorithme ?",
+            options: ["Un langage", "Une suite d'instructions pour résoudre un problème", "Un logiciel", "Une machine"],
+            answer: 1,
+            explanation: "Un algorithme est une méthode, une suite d'étapes logiques." },
+          { q: "Quelle structure permet de répéter des instructions ?",
+            options: ["La séquence", "La condition", "La boucle", "La variable"],
+            answer: 2,
+            explanation: "La boucle (for, while) répète un bloc d'instructions plusieurs fois." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'm2', icon: '🌐', title: "HTML & CSS",
+    desc: "Créer des sites web structurés et beaux.",
+    lessons: [
+      {
+        id: 'l2-1', title: "HTML — Structure d'une page", duration: '20 min',
+        content: `
+          <h2>📄 HTML — Structure d'une page</h2>
+          <p>HTML utilise des <strong>balises</strong> pour décrire la structure du contenu.</p>
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mon site&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bonjour !&lt;/h1&gt;
+    &lt;p&gt;Ceci est un paragraphe.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        `,
+        quiz: [
+          { q: "Quelle balise crée un titre principal ?",
+            options: ["&lt;title&gt;", "&lt;h1&gt;", "&lt;p&gt;", "&lt;header&gt;"],
+            answer: 1,
+            explanation: "&lt;h1&gt; est le titre le plus important de la page." },
+          { q: "Quelle balise crée un lien ?",
+            options: ["&lt;link&gt;", "&lt;a&gt;", "&lt;href&gt;", "&lt;url&gt;"],
+            answer: 1,
+            explanation: "La balise &lt;a&gt; crée un lien avec son attribut href." }
+        ]
+      },
+      {
+        id: 'l2-2', title: "CSS — Style et mise en forme", duration: '20 min',
+        content: `
+          <h2>🎨 CSS — Style et mise en forme</h2>
+          <p>CSS cible des éléments avec des <strong>sélecteurs</strong> et applique des <strong>propriétés</strong>.</p>
+          <pre><code>h1 { color: #00f0ff; font-size: 2rem; }
+.ma-classe { background: #050810; }
+#mon-id { border: 2px solid cyan; }</code></pre>
+        `,
+        quiz: [
+          { q: "Comment cibler class='btn' en CSS ?",
+            options: ["#btn", ".btn", "btn", "&lt;btn&gt;"],
+            answer: 1,
+            explanation: "On utilise un point (.) pour cibler une classe." },
+          { q: "Quelle propriété change la couleur du texte ?",
+            options: ["background", "text-color", "color", "font-color"],
+            answer: 2,
+            explanation: "La propriété 'color' change la couleur du texte." }
+        ]
+      },
+      {
+        id: 'l2-3', title: "Flexbox & Responsive", duration: '25 min',
+        content: `
+          <h2>📐 Flexbox & Responsive</h2>
+          <p><strong>Flexbox</strong> aligne et distribue les éléments facilement.</p>
+          <pre><code>.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}</code></pre>
+          <h3>Responsive design</h3>
+          <pre><code>@media (max-width: 700px) {
+  .container { flex-direction: column; }
+}</code></pre>
+        `,
+        quiz: [
+          { q: "Quelle propriété active Flexbox ?",
+            options: ["display: block", "display: flex", "flex: auto", "layout: flex"],
+            answer: 1,
+            explanation: "display: flex transforme un élément en conteneur Flexbox." },
+          { q: "À quoi sert une media query ?",
+            options: ["À charger une image", "À adapter le style selon la taille d'écran", "À faire une animation", "À créer un lien"],
+            answer: 1,
+            explanation: "Les media queries adaptent les styles selon la taille de l'écran." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'm3', icon: '⚡', title: "JavaScript",
+    desc: "Rendre tes pages web interactives avec le langage du Web.",
+    lessons: [
+      {
+        id: 'l3-1', title: "Variables et types", duration: '20 min',
+        content: `
+          <h2>⚡ Variables et types en JavaScript</h2>
+          <pre><code>let age = 25;           // modifiable
+const nom = "Alice";    // constant</code></pre>
+          <h3>Les types de données</h3>
+          <ul>
+            <li><strong>Number</strong> : nombres</li>
+            <li><strong>String</strong> : texte</li>
+            <li><strong>Boolean</strong> : vrai/faux</li>
+            <li><strong>Array</strong> : liste</li>
+            <li><strong>Object</strong> : objet</li>
+          </ul>
+        `,
+        quiz: [
+          { q: "Différence entre let et const ?",
+            options: ["Aucune", "let est modifiable, const ne l'est pas", "const est plus rapide", "let ne peut contenir que des nombres"],
+            answer: 1,
+            explanation: "let déclare une variable modifiable, const une constante." },
+          { q: "Quel type est [1, 2, 3] ?",
+            options: ["String", "Number", "Array", "Object"],
+            answer: 2,
+            explanation: "Les crochets [] définissent un Array." }
+        ]
+      },
+      {
+        id: 'l3-2', title: "Fonctions et boucles", duration: '25 min',
+        content: `
+          <h2>🔁 Fonctions et boucles</h2>
+          <pre><code>function saluer(prenom) {
+  return "Bonjour " + prenom;
+}
+
+const addition = (a, b) => a + b;
+
+for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}</code></pre>
+        `,
+        quiz: [
+          { q: "À quoi sert return ?",
+            options: ["À afficher dans la console", "À renvoyer une valeur", "À créer une boucle", "À déclarer une variable"],
+            answer: 1,
+            explanation: "return renvoie une valeur depuis la fonction." },
+          { q: "Combien de fois s'exécute 'for (let i = 0; i < 5; i++)' ?",
+            options: ["4 fois", "5 fois", "6 fois", "Infini"],
+            answer: 1,
+            explanation: "i prend les valeurs 0, 1, 2, 3, 4 : 5 itérations." }
+        ]
+      },
+      {
+        id: 'l3-3', title: "DOM et événements", duration: '25 min',
+        content: `
+          <h2>🖱️ DOM et événements</h2>
+          <p>Le <strong>DOM</strong> est la représentation de ta page HTML en JavaScript.</p>
+          <pre><code>const titre = document.getElementById("mon-titre");
+titre.textContent = "Nouveau texte";
+
+const bouton = document.querySelector("button");
+bouton.addEventListener("click", () => {
+  alert("Cliqué !");
+});</code></pre>
+        `,
+        quiz: [
+          { q: "Que signifie DOM ?",
+            options: ["Data Object Model", "Document Object Model", "Dynamic Output Module", "Digital Objects Manager"],
+            answer: 1,
+            explanation: "DOM = Document Object Model." },
+          { q: "Quelle méthode écouter un clic ?",
+            options: ["click()", "addEventListener('click', ...)", "onClick()", "attachClick()"],
+            answer: 1,
+            explanation: "addEventListener est la méthode recommandée." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'm4', icon: '🐍', title: "Python",
+    desc: "Le langage idéal pour débuter et découvrir la programmation.",
+    lessons: [
+      {
+        id: 'l4-1', title: "Installation et premiers pas", duration: '15 min',
+        content: `
+          <h2>🐍 Installation et premiers pas</h2>
+          <p>Python est simple, lisible et polyvalent.</p>
+          <pre><code>print("Hello, world!")
+
+age = 25            # int
+prix = 19.99        # float
+nom = "Alice"       # str
+actif = True        # bool</code></pre>
+        `,
+        quiz: [
+          { q: "Comment afficher du texte en Python ?",
+            options: ["echo('Hello')", "console.log('Hello')", "print('Hello')", "write('Hello')"],
+            answer: 2,
+            explanation: "La fonction print() affiche dans la console." },
+          { q: "Quel type est 3.14 ?",
+            options: ["int", "float", "str", "bool"],
+            answer: 1,
+            explanation: "3.14 est un nombre à virgule, donc un float." }
+        ]
+      },
+      {
+        id: 'l4-2', title: "Conditions et boucles", duration: '20 min',
+        content: `
+          <h2>🔁 Conditions et boucles</h2>
+          <pre><code>age = 18
+if age >= 18:
+    print("Majeur")
+else:
+    print("Mineur")
+
+for i in range(5):
+    print(i)</code></pre>
+        `,
+        quiz: [
+          { q: "Comment définit-on un bloc en Python ?",
+            options: ["Avec des accolades { }", "Avec l'indentation (espaces)", "Avec begin/end", "Avec des parenthèses"],
+            answer: 1,
+            explanation: "Python utilise l'indentation (4 espaces)." },
+          { q: "Que fait 'for i in range(5)' ?",
+            options: ["Affiche 5", "Répète 5 fois avec i de 0 à 4", "Répète 5 fois avec i de 1 à 5", "Rien"],
+            answer: 1,
+            explanation: "range(5) génère 0, 1, 2, 3, 4." }
+        ]
+      },
+      {
+        id: 'l4-3', title: "Structures de données", duration: '25 min',
+        content: `
+          <h2>📦 Structures de données</h2>
+          <pre><code>nombres = [3, 1, 4, 1, 5]
+nombres.append(9)
+
+personne = {"nom": "Alice", "age": 25}
+print(personne["nom"])
+
+carres = [x**2 for x in range(1, 6)]</code></pre>
+        `,
+        quiz: [
+          { q: "Comment ajouter un élément à une liste ?",
+            options: ["liste.add(x)", "liste.push(x)", "liste.append(x)", "liste.insert(x)"],
+            answer: 2,
+            explanation: "append() ajoute un élément à la fin d'une liste." },
+          { q: "Comment accéder à 'Alice' dans {'nom': 'Alice'} ?",
+            options: ["dict.nom", "dict['nom']", "dict(0)", "dict->nom"],
+            answer: 1,
+            explanation: "On accède par la clé avec les crochets." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'm5', icon: '🔧', title: "Git & Terminal",
+    desc: "Les outils indispensables du développeur professionnel.",
+    lessons: [
+      {
+        id: 'l5-1', title: "Git — les bases", duration: '20 min',
+        content: `
+          <h2>🔀 Git — les bases</h2>
+          <pre><code>git init
+git status
+git add .
+git commit -m "message"
+git log</code></pre>
+        `,
+        quiz: [
+          { q: "À quoi sert Git ?",
+            options: ["À créer des sites web", "À gérer les versions de code", "À héberger des fichiers", "À compiler du code"],
+            answer: 1,
+            explanation: "Git est un système de contrôle de version." },
+          { q: "Quelle commande enregistre les modifications ?",
+            options: ["git save", "git commit", "git push", "git record"],
+            answer: 1,
+            explanation: "git commit enregistre les modifications dans l'historique local." }
+        ]
+      },
+      {
+        id: 'l5-2', title: "Terminal Linux essentiel", duration: '20 min',
+        content: `
+          <h2>💻 Terminal Linux essentiel</h2>
+          <pre><code>pwd          # dossier actuel
+ls           # lister
+cd dossier   # entrer
+cd ..        # remonter
+mkdir new    # créer dossier
+rm fichier   # supprimer</code></pre>
+        `,
+        quiz: [
+          { q: "Quelle commande liste les fichiers ?",
+            options: ["list", "ls", "dir", "show"],
+            answer: 1,
+            explanation: "ls (list) liste les fichiers." },
+          { q: "Comment remonter d'un dossier ?",
+            options: ["cd ..", "cd up", "cd -", "cd /"],
+            answer: 0,
+            explanation: "cd .. remonte d'un niveau." }
+        ]
+      },
+      {
+        id: 'l5-3', title: "GitHub et collaboration", duration: '20 min',
+        content: `
+          <h2>🐙 GitHub et collaboration</h2>
+          <pre><code>git remote add origin https://github.com/toi/projet.git
+git push -u origin main
+git checkout -b nouvelle-fonction</code></pre>
+        `,
+        quiz: [
+          { q: "Quelle commande envoie ton code vers GitHub ?",
+            options: ["git send", "git push", "git upload", "git commit"],
+            answer: 1,
+            explanation: "git push envoie les commits vers le dépôt distant." },
+          { q: "À quoi sert une branche ?",
+            options: ["À séparer le code", "À développer en parallèle sans casser main", "À supprimer du code", "À créer un commit"],
+            answer: 1,
+            explanation: "Les branches permettent de développer des fonctionnalités isolément." }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'm6', icon: '🚀', title: "Projet & Emploi",
+    desc: "Construire ton portfolio et décrocher ton premier job.",
+    lessons: [
+      {
+        id: 'l6-1', title: "Construire un portfolio", duration: '20 min',
+        content: `
+          <h2>💼 Construire un portfolio</h2>
+          <ul>
+            <li><strong>3 à 5 projets</strong> concrets</li>
+            <li>Une <strong>page "À propos"</strong></li>
+            <li>Ton <strong>CV</strong> téléchargeable</li>
+            <li>Un <strong>lien GitHub</strong></li>
+          </ul>
+          <pre><code>GitHub Pages → sites statiques gratuits
+Netlify → déploiement auto
+Vercel → sites modernes</code></pre>
+        `,
+        quiz: [
+          { q: "Combien de projets dans un bon portfolio ?",
+            options: ["1 seul", "3 à 5 projets concrets", "20 projets", "Aucun"],
+            answer: 1,
+            explanation: "3 à 5 projets bien présentés valent mieux que 20 bâclés." },
+          { q: "Quel service héberge gratuitement un site statique ?",
+            options: ["GitHub Pages", "Dropbox", "Gmail", "Notion"],
+            answer: 0,
+            explanation: "GitHub Pages héberge gratuitement des sites statiques." }
+        ]
+      },
+      {
+        id: 'l6-2', title: "Trouver son premier job", duration: '25 min',
+        content: `
+          <h2>🎯 Trouver son premier job</h2>
+          <h3>CV technique</h3>
+          <ul>
+            <li><strong>1 page</strong>, projets en premier</li>
+            <li>Lien vers portfolio et GitHub</li>
+          </ul>
+          <h3>LinkedIn</h3>
+          <ul>
+            <li>Titre clair : "Développeur Web Junior"</li>
+            <li>Poste régulièrement</li>
+          </ul>
+          <h3>Entretien technique</h3>
+          <p>Prépare-toi avec <strong>LeetCode</strong>, <strong>HackerRank</strong>, <strong>Codewars</strong>.</p>
+        `,
+        quiz: [
+          { q: "Que mettre en avant sur un CV junior ?",
+            options: ["Les diplômes uniquement", "Les projets et compétences techniques", "Les loisirs", "L'âge"],
+            answer: 1,
+            explanation: "En informatique, les projets concrets comptent plus." },
+          { q: "Quelle plateforme prépare aux entretiens techniques ?",
+            options: ["LeetCode", "Wikipedia", "Netflix", "Amazon"],
+            answer: 0,
+            explanation: "LeetCode propose des centaines de problèmes d'algorithmes." }
+        ]
+      }
+    ]
+  }
+];
+
+/* ====================================================== */
+/* STATE + ACCOUNTS                                       */
+/* ====================================================== */
+let state = {
+  name: '',
+  completed: {},
+  currentModule: null,
+  currentLesson: null,
+  currentPage: 'accueil'
+};
+
+let currentUser = null;
+
+function loadAccounts() {
+  try { return JSON.parse(localStorage.getItem('cyberspace_accounts') || '{}'); }
+  catch (e) { return {}; }
+}
+function saveAccounts(accounts) {
+  try { localStorage.setItem('cyberspace_accounts', JSON.stringify(accounts)); }
+  catch (e) {}
+}
+function loadState() {
+  try {
+    const saved = localStorage.getItem('cyberspace_formation');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        state = Object.assign(state, parsed);
+        if (!state.completed || typeof state.completed !== 'object') state.completed = {};
+      }
+    }
+  } catch (e) { console.warn('load failed:', e); }
+}
+function saveState() {
+  try {
+    localStorage.setItem('cyberspace_formation', JSON.stringify(state));
+    if (currentUser) {
+      const accounts = loadAccounts();
+      if (accounts[currentUser]) {
+        accounts[currentUser].completed = state.completed;
+        accounts[currentUser].name = state.name;
+        saveAccounts(accounts);
+      }
+    }
+  } catch (e) { console.warn('save failed:', e); }
+}
+function saveCurrentUser() {
+  try {
+    if (currentUser) localStorage.setItem('cyberspace_current_user', currentUser);
+    else localStorage.removeItem('cyberspace_current_user');
+  } catch (e) {}
+}
+
+/* ====================================================== */
+/* HELPERS                                                */
+/* ====================================================== */
+function getModule(id) { return MODULES.find(m => m.id === id); }
+function getLesson(id) {
+  for (const m of MODULES) {
+    const l = m.lessons.find(x => x.id === id);
+    if (l) return { lesson: l, module: m };
+  }
+  return null;
+}
+function totalLessons() { return MODULES.reduce((s, m) => s + m.lessons.length, 0); }
+function completedCount() { return Object.keys(state.completed).length; }
+function globalPercent() {
+  const t = totalLessons();
+  return t === 0 ? 0 : Math.round((completedCount() / t) * 100);
+}
+function moduleCompleted(m) { return m.lessons.every(l => state.completed[l.id]); }
+function moduleProgress(m) {
+  const done = m.lessons.filter(l => state.completed[l.id]).length;
+  return { done, total: m.lessons.length, percent: Math.round((done / m.lessons.length) * 100) };
+}
+
+function updateHeader() {
+  const n = document.getElementById('headerName');
+  const p = document.getElementById('headerProgress');
+  if (n) n.textContent = state.name || 'Invité';
+  if (p) p.textContent = globalPercent() + '%';
+}
+
+function updateMenuUI() {
+  const mn = document.getElementById('menuName');
+  const ms = document.getElementById('menuStatus');
+  const li = document.getElementById('loginMenuItem');
+  const lo = document.getElementById('logoutMenuItem');
+
+  if (currentUser) {
+    mn.textContent = state.name || 'Utilisateur';
+    ms.textContent = '✓ Connecté · ' + currentUser;
+    ms.classList.add('connected');
+    li.style.display = 'none';
+    lo.style.display = 'flex';
+  } else {
+    mn.textContent = state.name || 'Invité';
+    ms.textContent = '⚠️ Non connecté';
+    ms.classList.remove('connected');
+    li.style.display = 'flex';
+    lo.style.display = 'none';
+  }
+}
+
+/* ====================================================== */
+/* ENTRY                                                  */
+/* ====================================================== */
+function startApp() {
+  const input = document.getElementById('nameInput');
+  const name = input.value.trim();
+  if (!name) {
+    showToast('⚠️ Entre ton prénom pour commencer');
+    input.focus();
+    return;
+  }
+  state.name = name;
+  saveState();
+  showMainApp();
+  showToast(`👋 Bienvenue ${name} !`);
+}
+
+function showMainApp() {
+  const entry = document.getElementById('entry');
+  const app = document.getElementById('app');
+  entry.classList.add('hidden');
+  entry.style.display = 'none';
+  app.classList.remove('hidden');
+  app.style.display = 'block';
+  updateHeader();
+  updateMenuUI();
+  goTo(state.currentPage || 'accueil');
+  startStatsAnimation();
+}
+
+/* ====================================================== */
+/* NAVIGATION                                             */
+/* ====================================================== */
+function goTo(pageId) {
+  state.currentPage = pageId;
+  saveState();
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const tab = document.querySelector(`.nav-tab[data-page="${pageId}"]`);
+  if (tab) {
+    tab.classList.add('active');
+    tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (pageId === 'formation') {
+    renderFormationHome();
+  }
+  if (pageId === 'accueil') {
+    startStatsAnimation();
+  }
+  if (pageId === 'parcours') {
+    animateSkills();
+  }
+}
+
+/* ====================================================== */
+/* MENU                                                   */
+/* ====================================================== */
+function toggleMenu() {
+  document.getElementById('menuPanel').classList.toggle('active');
+  document.getElementById('menuOverlay').classList.toggle('active');
+}
+function closeMenu() {
+  document.getElementById('menuPanel').classList.remove('active');
+  document.getElementById('menuOverlay').classList.remove('active');
+}
+
+function changeName() {
+  closeMenu();
+  const newName = prompt('Ton nouveau prénom :', state.name);
+  if (newName && newName.trim()) {
+    state.name = newName.trim().slice(0, 20);
+    saveState();
+    updateHeader();
+    updateMenuUI();
+    if (state.currentPage === 'formation') renderFormationHome();
+    showToast(`✅ Prénom changé en ${state.name}`);
+  }
+}
+
+function showAbout() {
+  closeMenu();
+  showToast('🎓 CyberSpace Academy · v3.0\n📞 07 83 90 74 31 · ✉️ mathis.joffroy@icloud.com');
+}
+
+function confirmReset() {
+  if (confirm('⚠️ Réinitialiser toute ta progression dans la formation ?')) {
+    state.completed = {};
+    saveState();
+    if (state.currentPage === 'formation') renderFormationHome();
+    showToast('🔄 Progression réinitialisée');
+    updateHeader();
+  }
+}
+
+/* ====================================================== */
+/* LOGIN / SIGNUP                                         */
+/* ====================================================== */
+function openLoginModal() {
+  closeMenu();
+  document.getElementById('loginModal').classList.add('active');
+  showLogin();
+}
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.remove('active');
+}
+function showLogin() {
+  document.getElementById('loginForm').style.display = 'block';
+  document.getElementById('signupForm').style.display = 'none';
+}
+function showSignup() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('signupForm').style.display = 'block';
+}
+
+function doSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('signupPassword').value;
+
+  if (!name || !email || !pass) { showToast('⚠️ Remplis tous les champs'); return; }
+  if (!email.includes('@') || !email.includes('.')) { showToast('⚠️ Email invalide'); return; }
+  if (pass.length < 6) { showToast('⚠️ Mot de passe : min 6 caractères'); return; }
+
+  const accounts = loadAccounts();
+  if (accounts[email]) { showToast('⚠️ Ce compte existe déjà'); return; }
+
+  accounts[email] = { name, pass, completed: {}, created: Date.now() };
+  saveAccounts(accounts);
+
+  document.getElementById('signupName').value = '';
+  document.getElementById('signupEmail').value = '';
+  document.getElementById('signupPassword').value = '';
+
+  showToast('✅ Compte créé ! Connecte-toi');
+  showLogin();
+  document.getElementById('loginEmail').value = email;
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPassword').value;
+
+  if (!email || !pass) { showToast('⚠️ Remplis tous les champs'); return; }
+
+  const accounts = loadAccounts();
+  if (!accounts[email]) { showToast('❌ Aucun compte avec cet email'); return; }
+  if (accounts[email].pass !== pass) { showToast('❌ Mot de passe incorrect'); return; }
+
+  currentUser = email;
+  state.name = accounts[email].name;
+  state.completed = accounts[email].completed || {};
+  saveState();
+  saveCurrentUser();
+
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+
+  closeLoginModal();
+  showMainApp();
+  showToast(`✅ Bienvenue ${state.name} !`);
+}
+
+function logout() {
+  if (!currentUser) return;
+  if (!confirm('Se déconnecter ?\nTa progression est sauvegardée.')) return;
+
+  const accounts = loadAccounts();
+  if (accounts[currentUser]) {
+    accounts[currentUser].completed = state.completed;
+    saveAccounts(accounts);
+  }
+
+  currentUser = null;
+  saveCurrentUser();
+  state = { name: '', completed: {}, currentModule: null, currentLesson: null, currentPage: 'accueil' };
+  saveState();
+
+  closeMenu();
+
+  const entry = document.getElementById('entry');
+  const app = document.getElementById('app');
+  entry.classList.remove('hidden');
+  entry.style.display = 'flex';
+  app.classList.add('hidden');
+  app.style.display = 'none';
+
+  document.getElementById('nameInput').value = '';
+  setTimeout(() => document.getElementById('nameInput')?.focus(), 300);
+  showToast('👋 Déconnecté');
+}
+
+/* ====================================================== */
+/* FAQ                                                    */
+/* ====================================================== */
+function toggleFaq(item) {
+  item.classList.toggle('open');
+}
+
+/* ====================================================== */
+/* CONTACT                                                */
+/* ====================================================== */
+function sendContact(e) {
+  e.preventDefault();
+  const name = document.getElementById('contactName').value.trim();
+  showToast(`📤 Merci ${name} ! Ton message a été envoyé.`);
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+
+/* ====================================================== */
+/* STATS + SKILLS ANIMATION                               */
+/* ====================================================== */
+let statsAnimated = false;
+function startStatsAnimation() {
+  if (statsAnimated) return;
+  const stats = document.querySelectorAll('.stat .num');
+  if (stats.length === 0) return;
+  statsAnimated = true;
+  stats.forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const isK = target >= 1000;
+    let current = 0;
+    const step = Math.max(1, Math.floor(target / 50));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      let display = current;
+      if (isK) display = Math.floor(current / 1000) + 'K';
+      el.textContent = display + (el.dataset.target === '120' ? '' : '+');
+    }, 30);
+  });
+}
+
+let skillsAnimated = false;
+function animateSkills() {
+  if (skillsAnimated) return;
+  skillsAnimated = true;
+  setTimeout(() => {
+    document.querySelectorAll('.skill-fill').forEach(fill => {
+      fill.style.width = fill.dataset.width + '%';
+    });
+  }, 100);
+}
+
+/* ====================================================== */
+/* FORMATION RENDER                                       */
+/* ====================================================== */
+function renderFormationHome() {
+  const container = document.getElementById('formationContent');
+  const pct = globalPercent();
+  const done = completedCount();
+  const total = totalLessons();
+
+  let html = `
+    <div class="welcome">
+      <h1>👋 Bonjour ${escapeHtml(state.name)} !</h1>
+      <p>Ta formation pour devenir informaticien · ${total} leçons · 6 modules</p>
+      <div class="global-progress">
+        <div class="gp-label">
+          <span>Progression globale</span>
+          <span class="pct">${pct}% (${done}/${total})</span>
+        </div>
+        <div class="bar"><div class="bar-fill" style="width: ${pct}%"></div></div>
+      </div>
+    </div>
+  `;
+
+  if (pct === 100) {
+    html += `
+      <div class="welcome" style="border-color: var(--neon3);">
+        <h1 style="color: var(--neon3);">🎉 Félicitations !</h1>
+        <p>Tu as terminé toute la formation !</p>
+        <div style="margin-top: 20px;">
+          <button class="btn green" onclick="renderCertificate()">🏆 Voir mon certificat</button>
+        </div>
+      </div>
+    `;
+  }
+
+  html += '<h2 class="section-title" style="text-align:left; font-size:1.3rem;">📚 Modules de formation</h2>';
+  html += '<div class="modules-grid">';
+
+  MODULES.forEach((m) => {
+    const mp = moduleProgress(m);
+    const isDone = moduleCompleted(m);
+    html += `
+      <div class="module-card ${isDone ? 'completed' : ''}" onclick="renderModule('${m.id}')">
+        <span class="mc-icon">${m.icon}</span>
+        <h3>${m.title}</h3>
+        <p>${m.desc}</p>
+        <div class="mc-progress">
+          <div class="mc-progress-label">
+            <span>${mp.total} leçons</span>
+            <span class="done">${mp.done}/${mp.total} ${isDone ? '✓' : ''}</span>
+          </div>
+          <div class="bar"><div class="bar-fill" style="width: ${mp.percent}%"></div></div>
+        </div>
+        <button class="mc-btn">
+          ${isDone ? '✓ Terminé' : mp.done === 0 ? '🚀 Commencer' : '▶ Continuer'}
+        </button>
+      </div>
+    `;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function renderModule(moduleId) {
+  const m = getModule(moduleId);
+  if (!m) return;
+  state.currentModule = moduleId;
+  const container = document.getElementById('formationContent');
+
+  let html = `
+    <button class="back-btn" onclick="renderFormationHome()">← Retour aux modules</button>
+    <div class="module-header">
+      <span class="mh-icon">${m.icon}</span>
+      <h1>${m.title}</h1>
+      <p>${m.desc}</p>
+    </div>
+    <div class="lessons-list">
+  `;
+
+  m.lessons.forEach((l, idx) => {
+    const isDone = !!state.completed[l.id];
+    const score = state.completed[l.id]?.score;
+    html += `
+      <div class="lesson-item ${isDone ? 'done' : ''}" onclick="renderLesson('${l.id}')">
+        <div class="li-num">${isDone ? '✓' : idx + 1}</div>
+        <div class="li-info">
+          <h4>${l.title}</h4>
+          <div class="li-meta">⏱️ ${l.duration}${score ? ' · ✅ ' + score : ''}</div>
+        </div>
+        <div class="li-arrow">→</div>
+      </div>
+    `;
+  });
+
+  html += '</div>';
+  container.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderLesson(lessonId) {
+  const data = getLesson(lessonId);
+  if (!data) return;
+  state.currentLesson = lessonId;
+  const { lesson, module } = data;
+  const container = document.getElementById('formationContent');
+
+  container.innerHTML = `
+    <button class="back-btn" onclick="renderModule('${module.id}')">← Retour à ${module.title}</button>
+    <div class="lesson-content">${lesson.content}</div>
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="btn" onclick="renderQuiz('${lesson.id}')">📝 Passer le quiz</button>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz(lessonId) {
+  const data = getLesson(lessonId);
+  if (!data) return;
+  const { lesson } = data;
+  const container = document.getElementById('formationContent');
+
+  let html = `
+    <button class="back-btn" onclick="renderLesson('${lesson.id}')">← Retour à la leçon</button>
+    <div class="quiz-header">
+      <h2>📝 Quiz — ${lesson.title}</h2>
+      <p>${lesson.quiz.length} question${lesson.quiz.length > 1 ? 's' : ''} · Réussis pour valider</p>
+    </div>
+    <form id="quizForm" onsubmit="submitQuiz(event, '${lesson.id}')">
+  `;
+
+  lesson.quiz.forEach((q, qi) => {
+    html += `
+      <div class="question" id="q-${qi}">
+        <div class="q-title">
+          <span class="q-num">${qi + 1}</span>
+          <span>${q.q}</span>
+        </div>
+        <div class="options">
+    `;
+    q.options.forEach((opt, oi) => {
+      html += `
+        <label class="option" data-qi="${qi}" data-oi="${oi}" onclick="selectOption(${qi}, ${oi})">
+          <input type="radio" name="q-${qi}" value="${oi}">
+          <span class="radio-dot"></span>
+          <span>${opt}</span>
+        </label>
+      `;
+    });
+    html += `
+        </div>
+        <div class="explanation">${q.explanation}</div>
+      </div>
+    `;
+  });
+
+  html += `
+      <div style="text-align: center; margin-top: 25px;">
+        <button type="submit" class="btn">✅ Valider mes réponses</button>
+      </div>
+    </form>
+  `;
+
+  container.innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window._quizAnswers = {};
+}
+
+function selectOption(qi, oi) {
+  window._quizAnswers[qi] = oi;
+  document.querySelectorAll(`.option[data-qi="${qi}"]`).forEach(el => el.classList.remove('selected'));
+  const sel = document.querySelector(`.option[data-qi="${qi}"][data-oi="${oi}"]`);
+  if (sel) sel.classList.add('selected');
+}
+
+function submitQuiz(e, lessonId) {
+  e.preventDefault();
+  const data = getLesson(lessonId);
+  if (!data) return;
+  const { lesson, module } = data;
+  const answers = window._quizAnswers || {};
+
+  for (let i = 0; i < lesson.quiz.length; i++) {
+    if (answers[i] === undefined) {
+      showToast(`⚠️ Question ${i + 1} manquante`);
+      return;
+    }
+  }
+
+  let correct = 0;
+  lesson.quiz.forEach((q, qi) => {
+    const qEl = document.getElementById('q-' + qi);
+    qEl.classList.add('checked');
+    const chosen = answers[qi];
+    const isCorrect = chosen === q.answer;
+    if (isCorrect) correct++;
+    qEl.classList.add(isCorrect ? 'correct-q' : 'wrong-q');
+    qEl.querySelectorAll('.option').forEach(optEl => {
+      const oi = parseInt(optEl.dataset.oi);
+      optEl.classList.remove('selected');
+      if (oi === q.answer) optEl.classList.add('correct');
+      else if (oi === chosen && !isCorrect) optEl.classList.add('wrong');
+    });
+  });
+
+  const score = `${correct}/${lesson.quiz.length}`;
+  const perfect = correct === lesson.quiz.length;
+
+  if (perfect) {
+    state.completed[lessonId] = { score };
+    saveState();
+  }
+
+  const form = document.getElementById('quizForm');
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.style.opacity = '0.4';
+  btn.textContent = 'Réponses validées';
+
+  const res = document.createElement('div');
+  res.className = 'results';
+  res.style.marginTop = '30px';
+  res.innerHTML = perfect
+    ? `<span class="r-icon">🎉</span><h2>Parfait !</h2><div class="r-score">${score}</div>
+       <p>Leçon validée !</p>
+       <div class="r-actions">
+         <button class="btn" onclick="renderModule('${module.id}')">📚 Retour au module</button>
+         <button class="btn secondary" onclick="renderFormationHome()">🏠 Accueil formation</button>
+       </div>`
+    : `<span class="r-icon">😅</span><h2>Presque !</h2>
+       <div class="r-score" style="color: var(--neon2);">${score}</div>
+       <p>Il faut ${lesson.quiz.length}/${lesson.quiz.length} pour valider.</p>
+       <div class="r-actions">
+         <button class="btn" onclick="renderQuiz('${lesson.id}')">🔄 Réessayer</button>
+         <button class="btn secondary" onclick="renderLesson('${lesson.id}')">📖 Relire</button>
+       </div>`;
+  form.appendChild(res);
+  res.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  if (perfect) {
+    showToast('✅ Leçon validée !');
+    updateHeader();
+    if (globalPercent() === 100) {
+      setTimeout(() => showToast('🏆 Formation terminée !'), 2000);
+    }
+  } else {
+    showToast('❌ Réessaie');
+  }
+}
+
+function renderCertificate() {
+  if (globalPercent() < 100) {
+    showToast('⚠️ Termine toutes les leçons');
+    return;
+  }
+  const date = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const container = document.getElementById('formationContent');
+
+  container.innerHTML = `
+    <button class="back-btn" onclick="renderFormationHome()">← Retour</button>
+    <div class="certificate">
+      <span class="cert-badge">🏆</span>
+      <h1>CERTIFICAT DE RÉUSSITE</h1>
+      <div class="cert-sub">FORMATION DEVENIR INFORMATICIEN</div>
+      <div class="cert-line"></div>
+      <p>Ce certificat est décerné à</p>
+      <div class="cert-name">${escapeHtml(state.name)}</div>
+      <div class="cert-line"></div>
+      <p>pour avoir complété les ${totalLessons()} leçons<br>de la formation CyberSpace Academy.</p>
+      <div class="cert-date">DÉLIVRÉ LE ${date.toUpperCase()}</div>
+      <div class="cert-seal">🎓</div>
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="btn green" onclick="window.print()">🖨️ Imprimer</button>
+    </div>
+  `;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ====================================================== */
+/* UTILS                                                  */
+/* ====================================================== */
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ====================================================== */
+/* INIT                                                   */
+/* ====================================================== */
+loadState();
+
+try {
+  const savedUser = localStorage.getItem('cyberspace_current_user');
+  if (savedUser) {
+    const accounts = loadAccounts();
+    if (accounts[savedUser]) {
+      currentUser = savedUser;
+      state.name = accounts[savedUser].name;
+      state.completed = accounts[savedUser].completed || {};
+    }
+  }
+} catch (e) {}
+
+document.getElementById('loginModal').addEventListener('click', function(e) {
+  if (e.target === this) closeLoginModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeLoginModal();
+    closeMenu();
+  }
+});
+
+if (state.name) {
+  showMainApp();
+} else {
+  setTimeout(() => {
+    const input = document.getElementById('nameInput');
+    if (input) input.focus();
+  }, 300);
+}
+
+const nameIn = document.getElementById('nameInput');
+if (nameIn) {
+  nameIn.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      startApp();
+    }
+  });
+}
+</script>
+</body>
+</html>
